@@ -1,0 +1,41 @@
+{
+  "name": "mcp-iati",
+  "version": "0.1.0",
+  "description": "MCP server for querying IATI Datastore API",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-iati": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "node dist/index.js",
+    "start:http": "MCP_TRANSPORT=http node dist/index.js",
+    "start:http:builtin": "MCP_TRANSPORT=http USE_BUILTIN_OAUTH=true node dist/index.js",
+    "test:builtin": "./test-builtin-oauth.sh",
+    "prepare": "pnpm build",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "keywords": ["mcp", "iati", "model-context-protocol"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "jwks-rsa": "^3.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/node": "^22.0.0",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.5",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
