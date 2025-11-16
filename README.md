@@ -1,12 +1,14 @@
-# MCP IATI Server
+# IATI MCP Server
 
 A Model Context Protocol (MCP) server for querying the IATI Datastore API. Query international development and humanitarian aid data using natural language through Claude or other MCP clients.
+
+**What is MCP?** The [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol) is an open standard that connects AI assistants and chatbots to external data sources and tools. It allows AI systems to expand their capabilities beyond their training data by securely accessing live information from APIs, databases, and services. MCP enables both conversational agents and autonomous AI systems to tap into real-world data, making them more useful and contextually aware.
 
 ## Quick Start
 
 ### Option 1: Use the Hosted Service (Easiest)
 
-Use the public hosted service at **mcp-iati.baobabtech.ai** - no installation needed!
+Use the public hosted service at `**mcp-iati.baobabtech.ai**` - no installation needed!
 
 1. Get your IATI API key from https://developer.iatistandard.org/
 2. Configure your MCP client with the hosted URL
@@ -36,94 +38,25 @@ IATI_API_KEY=your_key pnpm start
 
 **See [SELF_HOSTING.md](SELF_HOSTING.md) for complete instructions.**
 
-## Available Tools
+## Querying IATI Data
 
-Once connected, you can query IATI data using these tools:
+Once connected, simply ask questions in natural language! The AI assistant automatically converts your requests into the appropriate API calls:
 
-### 1. `query_activities`
-Advanced Solr queries on IATI activities.
+- "Show me UK government projects in Afghanistan"
+- "What health projects are funded in Kenya?"
+- "Find climate change activities with budgets over $1 million"
+- "What are the top reporting organizations?"
 
-**Parameters:**
-- `query` (required): Solr query string (e.g., `"reporting_org_ref:GB-GOV-1"`)
-- `rows` (optional): Number of results (default: 10, max: 1000)
-- `start` (optional): Pagination offset
-- `fields` (optional): Comma-separated fields to return
-- `sort` (optional): Sort order (e.g., `"last_updated_datetime desc"`)
+The server provides 7 specialized tools for searching activities by organization, country, sector, text, or advanced queries. You can also retrieve specific activities and explore data using facets.
 
-### 2. `get_activity`
-Get a specific IATI activity by its identifier.
-
-**Parameters:**
-- `identifier` (required): IATI activity identifier (e.g., `"GB-GOV-1-12345"`)
-
-### 3. `search_by_organization`
-Search for activities by reporting organization.
-
-**Parameters:**
-- `org_ref` (required): Organization reference code (e.g., `"GB-GOV-1"`)
-- `rows` (optional): Number of results (default: 10)
-
-### 4. `search_by_country`
-Search for activities by recipient country.
-
-**Parameters:**
-- `country_code` (required): ISO 2-letter country code (e.g., `"AF"`)
-- `rows` (optional): Number of results (default: 10)
-
-### 5. `search_by_sector`
-Search for activities by sector code.
-
-**Parameters:**
-- `sector_code` (required): DAC 5-digit sector code (e.g., `"12220"`)
-- `rows` (optional): Number of results (default: 10)
-
-### 6. `search_text`
-Full-text search across activity titles and descriptions.
-
-**Parameters:**
-- `search_term` (required): Text to search for
-- `rows` (optional): Number of results (default: 10)
-
-### 7. `get_facets`
-Get facet counts for data exploration.
-
-**Parameters:**
-- `field` (required): Field to facet on (e.g., `"reporting_org_ref"`)
-- `query` (optional): Filter query (default: `"*:*"`)
-- `limit` (optional): Maximum facet values (default: 20)
-
-## Query Syntax Examples
-
-### Basic field search
-```
-reporting_org_ref:GB-GOV-1
-```
-
-### Wildcard search
-```
-title_narrative:health*
-```
-
-### Boolean operators
-```
-recipient_country_code:AF AND sector_code:12220
-```
-
-### Range queries
-```
-transaction_value:[1000000 TO *]
-```
-
-### Phrase search
-```
-title_narrative:"climate change"
-```
+**See [TOOLS.md](TOOLS.md) for complete tool documentation and query examples.**
 
 ## Documentation
 
 ### For Users
 - **[HOSTED_SERVICE.md](HOSTED_SERVICE.md)** - Using the public hosted service
 - **[SELF_HOSTING.md](SELF_HOSTING.md)** - Self-hosting guide
+- **[TOOLS.md](TOOLS.md)** - Available tools and query examples
 
 ### For Developers
 - **[DEPLOYMENT.md](DEPLOYMENT.md)** - Production deployment guide

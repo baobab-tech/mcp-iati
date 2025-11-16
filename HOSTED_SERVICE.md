@@ -21,7 +21,7 @@ Sign up at: https://developer.iatistandard.org/
 
 Add the connector in Claude.ai web interface or Claude Desktop:
 
-![Claude MCP Client Setup](images/claude_mcp_client.png)
+<img src="images/claude_mcp_client.png" alt="Claude MCP Client Setup" width="50%" />
 
 **For Claude Desktop**, add to configuration:
 
@@ -54,7 +54,7 @@ Add the connector in Claude.ai web interface or Claude Desktop:
 
 **Note:** HuggingChat uses HTTP headers instead of OAuth for authentication.
 
-![HuggingChat MCP Client Setup](images/hf_mcp_client.png)
+<img src="images/hf_mcp_client.png" alt="HuggingChat MCP Client Setup" width="50%" />
 
 Configure as follows:
 - Server Name: `IATI`
@@ -67,7 +67,7 @@ Configure as follows:
 
 **Note:** You must enable Developer Mode in ChatGPT to add custom MCP servers.
 
-![OpenAI MCP Client Setup](images/openai_mcp_client.png)
+<img src="images/openai_mcp_client.png" alt="OpenAI MCP Client Setup" width="50%" />
 
 Configure as follows:
 - Name: `IATI`
